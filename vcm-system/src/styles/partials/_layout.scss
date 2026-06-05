@@ -1,0 +1,267 @@
+// _layout.scss — Grid principal de la aplicación
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ─── Layout raíz de la aplicación ────────────────────────────────────────────
+// CSS Grid obligatorio para la estructura general
+
+.app-layout {
+  display: grid;
+  grid-template-rows: $header-height 1fr auto;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "content"
+    "footer";
+  min-height: 100vh;
+}
+
+// ─── Header ──────────────────────────────────────────────────────────────────
+.app-header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  @include flex-between;
+  gap: $space-6;
+  padding: 0 $space-8;
+  background: rgba($color-bg, 0.85);
+  border-bottom: 1px solid $color-border;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  &__brand {
+    @include flex-center;
+    gap: $space-3;
+    flex-shrink: 0;
+  }
+
+  &__logo {
+    font-size: $font-size-xl;
+    color: $color-accent;
+    line-height: 1;
+    animation: pulse-logo 3s ease-in-out infinite;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $font-size-lg;
+    color: $color-text;
+    letter-spacing: 0.02em;
+  }
+
+  @include mobile {
+    padding: 0 $space-4;
+
+    &__title {
+      font-size: $font-size-md;
+    }
+  }
+}
+
+@keyframes pulse-logo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+// ─── Grid de contenido (main + aside) ────────────────────────────────────────
+.app-grid {
+  grid-area: content;
+  display: grid;
+  grid-template-columns: 1fr $sidebar-width;
+  grid-template-areas: "main aside";
+  gap: 0;
+  max-width: $content-max-width;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  align-items: start;
+
+  @include tablet {
+    grid-template-columns: 1fr 220px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "aside";
+  }
+}
+
+// ─── Main ─────────────────────────────────────────────────────────────────────
+.app-main {
+  grid-area: main;
+  min-height: calc(100vh - #{$header-height} - 80px);
+  padding: $space-10 $space-8;
+  border-right: 1px solid $color-border;
+
+  @include tablet {
+    padding: $space-8 $space-6;
+  }
+
+  @include mobile {
+    padding: $space-6 $space-4;
+    border-right: none;
+    border-bottom: 1px solid $color-border;
+  }
+}
+
+// ─── Aside / Sidebar ─────────────────────────────────────────────────────────
+.app-aside {
+  grid-area: aside;
+  padding: $space-8 $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  position: sticky;
+  top: $header-height;
+  max-height: calc(100vh - #{$header-height});
+  overflow-y: auto;
+
+  @include mobile {
+    position: static;
+    max-height: none;
+    padding: $space-6 $space-4;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.aside-widget {
+  @include card;
+
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: 700;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: $space-4;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    li {
+      @include flex-center;
+      justify-content: flex-start;
+      gap: $space-3;
+      font-size: $font-size-sm;
+      color: $color-text-muted;
+
+      strong {
+        color: $color-text;
+        margin-left: auto;
+      }
+    }
+  }
+
+  &__quick {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    li a {
+      display: block;
+      font-size: $font-size-sm;
+      color: $color-primary;
+      padding: $space-2 0;
+      border-bottom: 1px solid $color-border;
+      transition: all $transition-fast;
+
+      &:hover {
+        color: $color-accent;
+        padding-left: $space-2;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  &--accent {
+    border-color: rgba($color-accent, 0.3);
+    background: linear-gradient(
+      135deg,
+      $color-bg-surface,
+      rgba($color-accent, 0.05)
+    );
+  }
+
+  @include mobile {
+    flex: 1;
+    min-width: 240px;
+  }
+}
+
+// ─── Indicadores de estado (sidebar) ─────────────────────────────────────────
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  &--ok {
+    background: $color-success;
+    box-shadow: 0 0 6px rgba($color-success, 0.6);
+  }
+
+  &--warn {
+    background: $color-warning;
+    box-shadow: 0 0 6px rgba($color-warning, 0.6);
+  }
+
+  &--error {
+    background: $color-danger;
+    box-shadow: 0 0 6px rgba($color-danger, 0.6);
+  }
+}
+
+// ─── Footer ──────────────────────────────────────────────────────────────────
+.app-footer {
+  grid-area: footer;
+  @include flex-between;
+  flex-wrap: wrap;
+  gap: $space-2;
+  padding: $space-5 $space-8;
+  background: $color-bg-surface;
+  border-top: 1px solid $color-border;
+  font-size: $font-size-xs;
+  color: $color-text-faint;
+
+  &__sub {
+    color: $color-text-faint;
+  }
+
+  @include mobile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: $space-4;
+  }
+}
+
+// ─── Not found ───────────────────────────────────────────────────────────────
+.not-found {
+  @include flex-center;
+  flex-direction: column;
+  gap: $space-4;
+  min-height: 40vh;
+  text-align: center;
+
+  h1 {
+    font-family: $font-display;
+    font-size: $font-size-4xl;
+    color: $color-text-faint;
+  }
+
+  p {
+    color: $color-text-muted;
+  }
+}

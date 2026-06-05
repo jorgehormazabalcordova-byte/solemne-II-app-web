@@ -1,0 +1,461 @@
+// Homepage.scss
+
+@use '../../styles/partials/variables' as *;
+@use '../../styles/partials/mixins' as *;
+
+// ─── Hero ─────────────────────────────────────────────────────────────────────
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-12;
+  align-items: center;
+  padding: $space-12 0 $space-16;
+  min-height: 420px;
+  position: relative;
+
+  &__eyebrow {
+    font-size: $font-size-xs;
+    font-weight: 700;
+    color: $color-primary;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: $space-3;
+  }
+
+  &__titulo {
+    @include heading-display;
+    font-size: $font-size-4xl;
+    margin-bottom: $space-5;
+
+    em {
+      font-style: italic;
+      color: $color-accent;
+    }
+  }
+
+  &__descripcion {
+    font-size: $font-size-lg;
+    color: $color-text-muted;
+    line-height: 1.7;
+    margin-bottom: $space-8;
+    max-width: 480px;
+  }
+
+  &__acciones {
+    display: flex;
+    gap: $space-4;
+    flex-wrap: wrap;
+  }
+
+  &__btn {
+    @include btn-base;
+
+    &--primary { @include btn-primary; }
+    &--secondary { @include btn-secondary; }
+  }
+
+  // Lado decorativo
+  &__decoracion {
+    position: relative;
+    height: 320px;
+    @include flex-center;
+  }
+
+  &__orb {
+    position: absolute;
+    border-radius: 50%;
+
+    &--1 {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba($color-primary, 0.25), transparent 70%);
+      top: 20px;
+      right: 20px;
+      animation: orb-float 6s ease-in-out infinite;
+    }
+
+    &--2 {
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba($color-accent, 0.2), transparent 70%);
+      bottom: 40px;
+      left: 40px;
+      animation: orb-float 8s ease-in-out infinite reverse;
+    }
+
+    &--3 {
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, rgba($color-success, 0.3), transparent 70%);
+      top: 60px;
+      left: 20px;
+      animation: orb-float 5s ease-in-out infinite 1s;
+    }
+  }
+
+  &__codigo {
+    @include card;
+    font-family: 'Courier New', monospace;
+    font-size: $font-size-xs;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-5 $space-6;
+    position: relative;
+    z-index: 1;
+    min-width: 260px;
+
+    code {
+      display: block;
+      color: $color-success;
+      line-height: 1.8;
+
+      &:first-child {
+        color: $color-primary;
+        font-size: $font-size-sm;
+        font-weight: 700;
+      }
+
+      &:last-child {
+        color: $color-warning;
+      }
+    }
+  }
+
+  // Responsive Tablet
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: $space-8;
+    padding: $space-8 0;
+    min-height: auto;
+
+    &__titulo {
+      font-size: $font-size-3xl;
+    }
+
+    &__decoracion {
+      height: 200px;
+    }
+  }
+
+  // Responsive Móvil
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    padding: $space-6 0;
+
+    &__titulo {
+      font-size: $font-size-2xl;
+    }
+
+    &__descripcion {
+      font-size: $font-size-md;
+    }
+
+    &__decoracion {
+      display: none;
+    }
+
+    &__acciones {
+      flex-direction: column;
+    }
+
+    &__btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+// ─── Estadísticas (RF-01) ─────────────────────────────────────────────────────
+.estadisticas {
+  margin-bottom: $space-12;
+
+  &__titulo {
+    @include heading-display;
+    font-size: $font-size-2xl;
+    margin-bottom: $space-2;
+  }
+
+  &__subtitulo {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    margin-bottom: $space-8;
+  }
+
+  // Grid de tarjetas de métricas — CSS Grid obligatorio
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-5;
+
+    @include tablet {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include mobile {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $space-3;
+    }
+  }
+}
+
+.stat-card {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-2;
+  padding: $space-6;
+  position: relative;
+  overflow: hidden;
+  transition: transform $transition-normal, box-shadow $transition-normal;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  &__icono {
+    font-size: $font-size-xl;
+    opacity: 0.5;
+    line-height: 1;
+  }
+
+  &__valor {
+    font-family: $font-display;
+    font-size: $font-size-3xl;
+    line-height: 1;
+    color: $color-text;
+
+    &--sm {
+      font-size: $font-size-xl;
+    }
+  }
+
+  &__label {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  // Variantes de color
+  &--primary {
+    &__icono { color: $color-primary; }
+    &::after { background: $color-primary; }
+    .stat-card__icono { color: $color-primary; }
+    &:hover { box-shadow: $shadow-md, $shadow-glow-primary; }
+  }
+
+  &--success {
+    .stat-card__icono { color: $color-success; }
+    &::after { background: $color-success; }
+    &:hover { box-shadow: $shadow-md, 0 0 20px rgba($color-success, 0.2); }
+  }
+
+  &--danger {
+    .stat-card__icono { color: $color-danger; }
+    &::after { background: $color-danger; }
+    .stat-card__valor { color: $color-danger; }
+    &:hover { box-shadow: $shadow-md, 0 0 20px rgba($color-danger, 0.2); }
+  }
+
+  &--warning {
+    .stat-card__icono { color: $color-warning; }
+    &::after { background: $color-warning; }
+    &:hover { box-shadow: $shadow-md, 0 0 20px rgba($color-warning, 0.2); }
+  }
+
+  &--accent {
+    .stat-card__icono { color: $color-accent; }
+    &::after { background: $color-accent; }
+    &:hover { box-shadow: $shadow-md, $shadow-glow-accent; }
+  }
+
+  &--muted {
+    .stat-card__icono { color: $color-text-muted; }
+    &::after { background: $color-text-faint; }
+  }
+
+  @include mobile {
+    padding: $space-4;
+
+    &__valor {
+      font-size: $font-size-2xl;
+
+      &--sm {
+        font-size: $font-size-lg;
+      }
+    }
+  }
+}
+
+// ─── Últimos ingresos ─────────────────────────────────────────────────────────
+.seccion-titulo {
+  @include heading-display;
+  font-size: $font-size-2xl;
+  margin-bottom: $space-6;
+}
+
+.ultimos-ingresos {
+  margin-bottom: $space-12;
+}
+
+.ingresos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  margin-bottom: $space-6;
+}
+
+.ingreso-item {
+  &__contenido {
+    @include flex-between;
+    gap: $space-4;
+    padding: $space-4 $space-6;
+    background: $color-bg-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    transition: border-color $transition-fast, background $transition-fast;
+
+    &:hover {
+      border-color: rgba($color-primary, 0.3);
+      background: $color-bg-elevated;
+    }
+  }
+
+  &__codigo {
+    font-size: $font-size-xs;
+    color: $color-primary;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__nombre {
+    font-size: $font-size-md;
+    font-weight: 600;
+    color: $color-text;
+    margin: $space-1 0;
+  }
+
+  &__fecha {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: $space-4;
+    flex-shrink: 0;
+  }
+
+  &__estado {
+    font-size: $font-size-xs;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: $space-1 $space-3;
+    border-radius: $radius-pill;
+
+    &--activo  { @include status-badge($color-success); }
+    &--critico { @include status-badge($color-danger); }
+    &--agotado { @include status-badge($color-text-faint); }
+  }
+
+  &__link {
+    @include btn-secondary;
+    padding: $space-2 $space-4;
+    font-size: $font-size-xs;
+  }
+
+  @include mobile {
+    &__contenido {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: $space-4;
+    }
+
+    &__meta {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+}
+
+.homepage__cta {
+  text-align: center;
+  margin-top: $space-6;
+}
+
+.cta-btn {
+  @include btn-primary;
+  font-size: $font-size-md;
+}
+
+// ─── Info del sistema ─────────────────────────────────────────────────────────
+.info-sistema {
+  margin-bottom: $space-8;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-6;
+
+    @include tablet {
+      grid-template-columns: repeat(3, 1fr);
+      gap: $space-4;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: $space-4;
+    }
+  }
+}
+
+.info-card {
+  @include card;
+  position: relative;
+  padding-top: $space-8;
+
+  &__num {
+    position: absolute;
+    top: $space-4;
+    right: $space-5;
+    font-family: $font-display;
+    font-size: $font-size-3xl;
+    color: $color-text-faint;
+    line-height: 1;
+    user-select: none;
+  }
+
+  &__titulo {
+    font-size: $font-size-lg;
+    font-weight: 700;
+    color: $color-text;
+    margin-bottom: $space-3;
+  }
+
+  &__texto {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    line-height: 1.65;
+  }
+}

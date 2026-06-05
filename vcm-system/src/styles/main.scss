@@ -1,0 +1,11 @@
+// main.scss — Punto de entrada de la arquitectura SCSS modular
+
+// ─── 1. Abstracts (sin output CSS) ───────────────────────────────────────────
+@use 'partials/variables' as *;
+@use 'partials/mixins' as *;
+
+// ─── 2. Base ─────────────────────────────────────────────────────────────────
+@use 'partials/reset';
+
+// ─── 3. Layout ───────────────────────────────────────────────────────────────
+@use 'partials/layout';

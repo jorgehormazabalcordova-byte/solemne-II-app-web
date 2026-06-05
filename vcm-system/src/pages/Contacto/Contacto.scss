@@ -1,0 +1,286 @@
+// Contacto.scss
+
+@use '../../styles/partials/variables' as *;
+@use '../../styles/partials/mixins' as *;
+
+// ─── Encabezado de página ─────────────────────────────────────────────────────
+.page-header {
+  margin-bottom: $space-10;
+  padding-bottom: $space-8;
+  border-bottom: 1px solid $color-border;
+
+  &__titulo {
+    @include heading-display;
+    font-size: $font-size-3xl;
+    margin-bottom: $space-3;
+  }
+
+  &__subtitulo {
+    font-size: $font-size-lg;
+    color: $color-text-muted;
+    max-width: 560px;
+  }
+
+  @include mobile {
+    &__titulo { font-size: $font-size-2xl; }
+    &__subtitulo { font-size: $font-size-md; }
+  }
+}
+
+// ─── Layout de contacto ───────────────────────────────────────────────────────
+.contacto-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: $space-8;
+  align-items: start;
+
+  @include tablet {
+    grid-template-columns: 1fr 280px;
+    gap: $space-6;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: $space-8;
+  }
+}
+
+// ─── Sección del formulario ───────────────────────────────────────────────────
+.contacto-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+
+  &__titulo {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $color-text;
+    margin-bottom: 0;
+  }
+}
+
+// ─── Formulario controlado ────────────────────────────────────────────────────
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $color-text;
+    line-height: 1;
+  }
+
+  &__requerido {
+    color: $color-danger;
+  }
+
+  &__input {
+    @include input-base;
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+  }
+
+  &__error {
+    font-size: $font-size-xs;
+    color: $color-danger;
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+
+    &::before {
+      content: '⚠ ';
+    }
+  }
+
+  // Estado de error en el grupo
+  &--error {
+    .form-grupo__input {
+      border-color: $color-danger;
+      background: rgba($color-danger, 0.04);
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba($color-danger, 0.15);
+      }
+    }
+  }
+}
+
+// ─── Acciones del formulario ──────────────────────────────────────────────────
+.form-acciones {
+  display: flex;
+  gap: $space-4;
+  margin-top: $space-2;
+
+  @include mobile {
+    flex-direction: column;
+  }
+}
+
+.form-btn-enviar {
+  @include btn-primary;
+  min-width: 180px;
+  justify-content: center;
+  position: relative;
+
+  &__spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spinner 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.form-btn-limpiar {
+  @include btn-base;
+  background: transparent;
+  color: $color-text-muted;
+  border: 1.5px solid $color-border;
+
+  &:hover {
+    background: $color-bg-elevated;
+    border-color: $color-text-muted;
+    color: $color-text;
+  }
+
+  @include mobile {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@keyframes spinner {
+  to { transform: rotate(360deg); }
+}
+
+// ─── Info de contacto (aside) ─────────────────────────────────────────────────
+.contacto-info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  &__card {
+    @include card;
+
+    &--faq {
+      border-color: rgba($color-accent, 0.25);
+    }
+  }
+
+  &__titulo {
+    font-size: $font-size-sm;
+    font-weight: 700;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: $space-5;
+  }
+
+  &__lista {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+  }
+
+  &__item {
+    display: flex;
+    gap: $space-4;
+    align-items: flex-start;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: $space-1;
+    }
+
+    strong {
+      font-size: $font-size-xs;
+      color: $color-text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    a, address, p {
+      font-size: $font-size-sm;
+      color: $color-text;
+      font-style: normal;
+      line-height: 1.4;
+    }
+
+    a {
+      color: $color-primary;
+
+      &:hover {
+        color: lighten($color-primary, 15%);
+      }
+    }
+  }
+
+  &__icono {
+    @include flex-center;
+    width: 36px;
+    height: 36px;
+    background: rgba($color-primary, 0.1);
+    border-radius: $radius-md;
+    color: $color-primary;
+    font-size: $font-size-md;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  @include mobile {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    &__card {
+      flex: 1;
+      min-width: 240px;
+    }
+  }
+}
+
+.faq-lista {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  li {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    padding-left: $space-5;
+    position: relative;
+    line-height: 1.4;
+
+    &::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: $color-accent;
+      font-size: $font-size-xs;
+    }
+
+    &:hover {
+      color: $color-text;
+      cursor: default;
+    }
+  }
+}

@@ -1,0 +1,192 @@
+// MenuNav.scss
+
+@use '../../styles/partials/variables' as *;
+@use '../../styles/partials/mixins' as *;
+
+.menu-nav {
+  position: relative;
+
+  // ─── Lista — Flexbox obligatorio para el menú ─────────────────────────────
+  &__list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: $space-1;
+    flex-wrap: nowrap;
+  }
+
+  // ─── Ítem ─────────────────────────────────────────────────────────────────
+  &__item {
+    flex-shrink: 0;
+  }
+
+  // ─── Enlace ───────────────────────────────────────────────────────────────
+  &__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: $space-2 $space-4;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $color-text-muted;
+    transition: color $transition-fast, background $transition-fast;
+    white-space: nowrap;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: $space-4;
+      right: $space-4;
+      height: 2px;
+      background: $color-primary;
+      border-radius: $radius-pill;
+      transform: scaleX(0);
+      transition: transform $transition-normal;
+    }
+
+    &:hover {
+      color: $color-text;
+      background: rgba($color-primary, 0.08);
+
+      &::after {
+        transform: scaleX(0.5);
+      }
+    }
+
+    // Estado activo
+    &--active {
+      color: $color-primary;
+      background: rgba($color-primary, 0.1);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  // ─── Botón hamburguesa (oculto en desktop) ────────────────────────────────
+  &__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1.5px solid $color-border;
+    border-radius: $radius-md;
+    cursor: pointer;
+    transition: border-color $transition-fast;
+
+    span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: $color-text-muted;
+      border-radius: $radius-pill;
+      transition: all $transition-normal;
+      transform-origin: center;
+    }
+
+    &:hover {
+      border-color: $color-primary;
+
+      span {
+        background: $color-primary;
+      }
+    }
+
+    // Animación X al abrir
+    &--open {
+      border-color: $color-primary;
+
+      span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+        background: $color-primary;
+      }
+
+      span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+
+      span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+        background: $color-primary;
+      }
+    }
+  }
+
+  // ─── Responsive Tablet ────────────────────────────────────────────────────
+  @include tablet {
+    &__list {
+      gap: 0;
+    }
+
+    &__link {
+      padding: $space-2 $space-3;
+      font-size: $font-size-xs;
+    }
+  }
+
+  // ─── Responsive Móvil — menú vertical ─────────────────────────────────────
+  @include mobile {
+    &__toggle {
+      display: flex;
+    }
+
+    &__list {
+      display: none;
+      position: absolute;
+      top: calc(100% + #{$space-3});
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: $space-1;
+      width: 200px;
+      background: $color-bg-elevated;
+      border: 1px solid $color-border;
+      border-radius: $radius-lg;
+      padding: $space-3;
+      box-shadow: $shadow-lg;
+      z-index: 200;
+
+      // Animación de entrada
+      animation: none;
+
+      &--open {
+        display: flex;
+        animation: menu-slide-in $transition-normal ease;
+      }
+    }
+
+    &__link {
+      width: 100%;
+      padding: $space-3 $space-4;
+      border-radius: $radius-md;
+      font-size: $font-size-md;
+
+      &::after {
+        display: none;
+      }
+
+      &--active {
+        background: rgba($color-primary, 0.15);
+      }
+    }
+  }
+}
+
+@keyframes menu-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

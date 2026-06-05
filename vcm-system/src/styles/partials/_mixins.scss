@@ -1,0 +1,186 @@
+// _mixins.scss — Mixins reutilizables del Sistema VCM
+
+@use 'variables' as *;
+
+// ─── Media Queries ───────────────────────────────────────────────────────────
+@mixin mobile {
+  @media (max-width: #{$bp-mobile}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 768px) and (max-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin tablet-and-below {
+  @media (max-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-desktop}) {
+    @content;
+  }
+}
+
+// ─── Botones ─────────────────────────────────────────────────────────────────
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-3 $space-6;
+  border: none;
+  border-radius: $radius-md;
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all $transition-normal;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin btn-primary {
+  @include btn-base;
+  background: $color-primary;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: lighten($color-primary, 8%);
+    box-shadow: $shadow-glow-primary;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+@mixin btn-secondary {
+  @include btn-base;
+  background: transparent;
+  color: $color-primary;
+  border: 1.5px solid $color-primary;
+
+  &:hover:not(:disabled) {
+    background: rgba($color-primary, 0.12);
+    box-shadow: $shadow-glow-primary;
+  }
+}
+
+@mixin btn-accent {
+  @include btn-base;
+  background: $color-accent;
+  color: $color-bg;
+
+  &:hover:not(:disabled) {
+    background: lighten($color-accent, 8%);
+    box-shadow: $shadow-glow-accent;
+    transform: translateY(-1px);
+  }
+}
+
+// ─── Tarjetas ────────────────────────────────────────────────────────────────
+@mixin card {
+  background: $color-bg-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $space-6;
+  transition: all $transition-normal;
+}
+
+@mixin card-hover {
+  @include card;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.4);
+    box-shadow: $shadow-md, $shadow-glow-primary;
+    transform: translateY(-2px);
+  }
+}
+
+// ─── Formulario ──────────────────────────────────────────────────────────────
+@mixin input-base {
+  width: 100%;
+  padding: $space-3 $space-4;
+  background: $color-bg;
+  border: 1.5px solid $color-border;
+  border-radius: $radius-md;
+  color: $color-text;
+  font-family: $font-body;
+  font-size: $font-size-md;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &::placeholder {
+    color: $color-text-faint;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+  }
+
+  &:invalid:not(:placeholder-shown) {
+    border-color: $color-danger;
+  }
+}
+
+// ─── Tipografía display ──────────────────────────────────────────────────────
+@mixin heading-display {
+  font-family: $font-display;
+  color: $color-text;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+// ─── Truncar texto ───────────────────────────────────────────────────────────
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ─── Badge de estado ─────────────────────────────────────────────────────────
+@mixin status-badge($color) {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-1 $space-3;
+  background: rgba($color, 0.12);
+  color: $color;
+  border: 1px solid rgba($color, 0.3);
+  border-radius: $radius-pill;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+// ─── Flex helpers ────────────────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
